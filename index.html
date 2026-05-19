@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>המהפכה הצרפתית - מצגת היסטורית</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* הגדרות יסוד ועיצוב כללי */
+        :root {
+            --primary-blue: #1A2B44; /* כחול עמוק מלכותי */
+            --accent-red: #D13535;   /* אדום מהפכני */
+            --bg-cream: #FDFCF8;    /* רקע שמנת קלאסי */
+            --text-dark: #2D2D2D;
+            --gold: #C5A059;
+        }
+
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 20px 0; background-color: #e2e8f0; display: grid; place-items: center; min-height: 100vh; }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: var(--bg-cream);
+            font-family: 'Assistant', sans-serif;
+            color: var(--text-dark);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            padding: 60px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            border-radius: 4px;
+        }
+
+        /* עיטורי רקע אבסטרקטיים */
+        .slide-container::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            width: 300px; height: 10px;
+            background: linear-gradient(to left, var(--primary-blue), var(--accent-red));
+        }
+
+        /* כותרות */
+        h1, h2, h3 { font-family: 'Playfair Display', serif; margin: 0; }
+        .slide-title { font-size: 48px; color: var(--primary-blue); margin-bottom: 40px; border-bottom: 2px solid var(--gold); display: inline-block; padding-bottom: 10px; }
+        
+        .content-area { flex-grow: 1; display: flex; flex-direction: column; justify-content: center; width: 100%; }
+
+        /* פריסות ספציפיות */
+        .title-layout { text-align: center; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .title-layout h1 { font-size: 85px; color: var(--primary-blue); margin-bottom: 20px; }
+        .title-layout p { font-size: 28px; color: var(--accent-red); letter-spacing: 5px; font-weight: bold; }
+
+        .section-title-layout { text-align: center; }
+        .section-title-layout hr { width: 100px; height: 4px; background: var(--gold); border: none; margin: 20px auto; }
+        .section-title-layout h2 { font-size: 64px; }
+
+        .two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; width: 100%; }
+        .tiled-box { background: white; padding: 30px; border-right: 5px solid var(--primary-blue); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+
+        /* גרף דונאט */
+        .doughnut-chart-container { display: flex; align-items: center; justify-content: space-around; }
+        .doughnut-chart { 
+            width: 350px; height: 350px; border-radius: 50%;
+            background: conic-gradient(
+                var(--primary-blue) 0% 0.5%, 
+                var(--gold) 0.5% 2%, 
+                var(--accent-red) 2% 100%
+            );
+            position: relative;
+        }
+        .doughnut-chart::after {
+            content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 200px; height: 200px; background: var(--bg-cream); border-radius: 50%;
+        }
+        .legend { list-style: none; padding: 0; font-size: 24px; }
+        .legend li { display: flex; align-items: center; margin-bottom: 15px; }
+        .color-box { width: 25px; height: 25px; margin-left: 15px; border-radius: 4px; }
+
+        /* ציר זמן */
+        .timeline { display: flex; justify-content: space-between; position: relative; padding-top: 50px; }
+        .timeline::before { content: ''; position: absolute; top: 75px; left: 0; right: 0; height: 3px; background: #ddd; }
+        .timeline-item { width: 22%; position: relative; text-align: center; }
+        .timeline-dot { width: 20px; height: 20px; background: var(--primary-blue); border-radius: 50%; margin: 0 auto 20px; position: relative; z-index: 2; }
+        .timeline-item h3 { color: var(--accent-red); font-size: 24px; }
+
+        /* אימג' ימין טקסט שמאל */
+        .image-wrapper { height: 400px; width: 100%; border-radius: 8px; overflow: hidden; border: 3px solid white; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .image-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+        .image-wrapper.contain img { object-fit: contain; }
+
+        /* מספרים מודגשים */
+        .highlight-number { font-size: 140px; font-weight: 700; color: var(--accent-red); line-height: 1; margin-bottom: 10px; }
+        .highlight-label { font-size: 32px; font-weight: 700; color: var(--primary-blue); }
+
+        /* פריסת Bleed */
+        .bleed-image-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; align-items: start; }
+        .bleed-image-layout .content-container { padding: 60px; }
+        .bleed-image-layout .image-container { height: 720px; overflow: hidden; }
+        .bleed-image-layout img { width: 100%; height: 720px; object-fit: cover; }
+
+        /* אייקונים בטילים */
+        .tile-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .tile { padding: 30px; background: white; text-align: center; border-radius: 12px; }
+        .tile i { font-size: 48px; color: var(--accent-red); margin-bottom: 20px; }
+
+        ul { line-height: 1.6; font-size: 20px; }
+        li { margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="slide-container" id="slide1">
+    <div class="title-layout">
+        <h1>המהפכה הצרפתית</h1>
+        <p>LIBERTÉ, ÉGALITÉ, FRATERNITÉ</p>
+        <div style="margin-top: 40px; color: var(--gold); font-size: 22px;">1789 – 1799</div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide2">
+    <div class="section-title-layout">
+        <h2 class="slide-title" style="border:none;">פרק א'</h2>
+        <hr>
+        <h2>שורשי המרד: למה המהפכה קרתה?</h2>
+    </div>
+</div>
+
+<div class="slide-container" id="slide3">
+    <h2 class="slide-title">הגורמים למשבר</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div class="tiled-box">
+                <h3><i class="fa-solid fa-sack-dollar" style="color:var(--gold)"></i> משבר כלכלי עמוק</h3>
+                <p>חובות כבדים ממלחמות (כולל סיוע למהפכה האמריקאית), פזרנות של חצר המלוכה בורסאי, ובצורת קשה שהובילה לעליית מחירי הלחם ולרעב בקרב ההמונים.</p>
+              <p>פתרונם של האצולה והכמורה,היה להעלות את המיסים למעמד השלישי
+            </div>
+            <div class="tiled-box">
+                <h3><i class="fa-solid fa-scale-unbalanced" style="color:var(--accent-red)"></i> אי-שוויון חברתי</h3>
+                <p>מבנה "המשטר הישן" (Ancien Régime) העניק זכויות יתר לאצולה ולכמורה, בעוד שנטל המסים הכבד נפל כולו על כתפי המעמד השלישי - פשוטי העם והבורגנות.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide4">
+    <h2 class="slide-title">מבנה החברה הצרפתית ב-1789</h2>
+    <div class="content-area">
+        <div class="doughnut-chart-container">
+            <div class="doughnut-chart"></div>
+            <ul class="legend">
+                <li><div class="color-box" style="background: var(--primary-blue)"></div> <strong>המעמד הראשון:</strong> כמורה (100 אלף)</li>
+                <li><div class="color-box" style="background: var(--gold)"></div> <strong>המעמד השני:</strong> אצולה (400 אלף)</li>
+                <li><div class="color-box" style="background: var(--accent-red)"></div> <strong>המעמד השלישי:</strong> העם (24.5 מיליון)</li>
+            </ul>
+        </div>
+        <p style="text-align: center; margin-top: 30px; font-style: italic;">"המעמד השלישי הוא הכל, אך עד כה לא היה כלום בסדר הפוליטי." – עמנואל יוסף סיאס</p>
+    </div>
+</div>
+
+<div class="slide-container" id="slide5">
+    <div class="section-title-layout">
+        <h2 class="slide-title" style="border:none;">פרק ב'</h2>
+        <hr>
+        <h2>מהפכה בשטח: הרגעי המכריעים</h2>
+    </div>
+</div>
+
+<div class="slide-container" id="slide6">
+    <h2 class="slide-title">ציר זמן: מהתמוטטות לבנייה מחדש</h2>
+    <div class="content-area">
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <h3>מאי 1789</h3>
+                <p>כינוס אסיפת המעמדות בוורסאי</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <h3>יולי 1789</h3>
+                <p>נפילת הבסטיליה ותחילת המהפכה</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <h3>ינואר 1793</h3>
+                <p>הוצאתו להורג של המלך לואי ה-16</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <h3>נובמבר 1799</h3>
+                <p>עליית נפוליאון לשלטון (הפיכת 18 בברימר)</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide7">
+    <h2 class="slide-title">14 ביולי 1789: נפילת הבסטיליה</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <p>הבסטיליה, מבצר ששימש כבית סוהר פוליטי, סימלה יותר מכל את עריצות המלוכה. הסתערות ההמון עליה לא נועדה רק לשחרר אסירים, אלא להשיג אבק שריפה ונשק להגנה.</p>
+                <ul style="margin-top: 20px;">
+                    <li><strong>סמל לחירות:</strong> הריסת המבצר סימלה את קץ שלטון היחיד.</li>
+                    <li><strong>התערבות ההמון:</strong> פשוטי העם הפכו לשחקן פוליטי מרכזי.</li>
+                    <li><strong>הקמת המשמר הלאומי:</strong> ארגון כוח צבאי מהפכני.</li>
+                </ul>
+            </div>
+            <div class="image-wrapper contain">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Prise_de_la_Bastille.jpg/800px-Prise_de_la_Bastille.jpg" alt="נפילת הבסטיליה">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide8">
+    <h2 class="slide-title">הצהרת זכויות האדם והאזרח</h2>
+    <div class="content-area">
+        <div class="tile-grid">
+            <div class="tile">
+                <i class="fa-solid fa-handshake"></i>
+                <h3>חירות</h3>
+                <p>כל בני האדם נולדים ונשארים חופשיים ושווים בזכויותיהם.</p>
+            </div>
+            <div class="tile">
+                <i class="fa-solid fa-users"></i>
+                <h3>ריבונות העם</h3>
+                <p>מקור כל ריבונות הוא באומה, ולא ברצונו האישי של המלך.</p>
+            </div>
+            <div class="tile">
+                <i class="fa-solid fa-gavel"></i>
+                <h3>שלטון החוק</h3>
+                <p>החוק הוא ביטוי של רצון הכלל, וכולם שווים בפניו ללא הבדל.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide9">
+    <div class="section-title-layout">
+        <h2 class="slide-title" style="border:none;">פרק ג'</h2>
+        <hr>
+        <h2>שלטון הטרור ועליית נפוליאון</h2>
+    </div>
+</div>
+
+<div class="slide-container" id="slide10">
+    <h2 class="slide-title">תקופת הטרור: כשהמהפכה "אוכלת את בניה"</h2>
+    <div class="content-area">
+        <div class="two-column" style="align-items: center;">
+            <div style="text-align: center;">
+                <div class="highlight-number">~17,000</div>
+                <div class="highlight-label">הוצאות להורג רשמיות</div>
+                <p style="margin-top: 20px;">בשנים 1793-1794, תחת הנהגת רובספייר והיעקובינים.</p>
+            </div>
+            <div class="tiled-box" style="border-right-color: var(--accent-red);">
+                <h3>הגיליוטינה ככלי פוליטי</h3>
+                <p>מטרת הטרור הייתה להשליט סדר ולהגן על המהפכה מפני "אויבים מבפנים ומבחוץ". אולם, האווירה הפכה לפרנואידית וכל חשד קטן הוביל לגרדום.</p>
+                <p>בסופו של דבר, גם רובספייר עצמו מצא את מותו בגיליוטינה ב-1794.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container bleed-image-layout" id="slide11">
+    <div class="content-container">
+        <h2 class="slide-title">קץ המלוכה הצרפתית</h2>
+        <p>לואי ה-16, שניסה להימלט מצרפת ונתפס, הועמד לדין על בגידה באומה. הוצאתו להורג בינואר 1793 סימנה את הניתוק המוחלט מהעבר המלוכני.</p>
+        <div class="tiled-box" style="margin-top: 30px;">
+            <h3 style="color: var(--accent-red)">יצירת הרפובליקה הראשונה</h3>
+            <p>צרפת הפכה באופן רשמי לרפובליקה, דוחה את רעיון "הזכות האלוהית" של המלכים ומאמצת את רעיון הדמוקרטיה הייצוגית (גם אם זמנית).</p>
+        </div>
+    </div>
+    <div class="image-container">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Antoine-Fran%C3%A7ois_Callet_-_Louis_XVI%2C_roi_de_France_et_de_Navarre_%281754-1793%29%2C_rev%C3%AAtu_du_grand_costume_royal_en_1779_-_Google_Art_Project.jpg/800px-Antoine-Fran%C3%A7ois_Callet_-_Louis_XVI%2C_roi_de_France_et_de_Navarre_%281754-1793%29%2C_rev%C3%AAtu_du_grand_costume_royal_en_1779_-_Google_Art_Project.jpg" alt="המלך לואי ה-16">
+    </div>
+</div>
+
+<div class="slide-container" id="slide12" style="background: var(--primary-blue); color: white;">
+    <div class="two-column" style="height: 100%; align-items: center;">
+        <div style="padding-right: 40px;">
+            <h2 style="color: var(--gold); font-size: 60px;">סיכום ושאלות</h2>
+            <p style="font-size: 24px; margin-top: 20px; color: #ddd;">המהפכה הצרפתית לא רק שינתה את צרפת, אלא עיצבה את העולם המודרני כפי שאנו מכירים אותו - עולם של זכויות אדם, לאומיות ודמוקרטיה.</p>
+            <div style="margin-top: 50px;">
+                <p><i class="fa-solid fa-envelope"></i> צרו קשר למידע נוסף</p>
+                <p><i class="fa-solid fa-globe"></i> ארכיון ההיסטוריה הלאומי</p>
+            </div>
+        </div>
+        <div class="image-wrapper" style="height: 500px; border-color: var(--gold);">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Jacques-Louis_David_-_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg/800px-Jacques-Louis_David_-_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg" alt="נפוליאון בונפרטה">
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
